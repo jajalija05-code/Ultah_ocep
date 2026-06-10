@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎉 Happy Birthday, My Dubai Chewy Cookie! 🎉</title>
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #b8e1fc 0%, #7bc5e8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .glass-card {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(14px);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            padding: 2rem 1.8rem;
+            border: 1px solid rgba(255,255,245,0.5);
+            transition: all 0.2s;
+        }
+        h1, h2, h3, p, label, button {
+            color: #0b3b4f;
+        }
+        .input-group {
+            margin: 1.2rem 0;
+        }
+        input {
+            width: 100%;
+            background: rgba(255,255,250,0.85);
+            border: none;
+            border-radius: 3rem;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            outline: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+        input:focus {
+            background: white;
+            box-shadow: 0 0 0 3px rgba(30,100,140,0.3);
+        }
+        button {
+            background: #2e86ab;
+            border: none;
+            width: 100%;
+            border-radius: 3rem;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            background: #1f617e;
+            transform: scale(0.98);
+        }
+        .opt-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.8rem 0 1rem;
+        }
+        .opt-btn {
+            background: rgba(255,255,245,0.9);
+            color: #0a4c62;
+            font-weight: 600;
+            border: 1px solid #cfe9ff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .opt-btn:hover {
+            background: #e1f3fe;
+            transform: translateY(-2px);
+        }
+        .message-area {
+            background: rgba(255,250,225,0.9);
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-left: 8px solid #47b5d6;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .gift-box {
+            text-align: center;
+            background: #fff3e0c9;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-top: 1.2rem;
+        }
+        .big-emoji {
+            font-size: 3rem;
+            margin: 0.5rem 0;
+        }
+        .love-white {
+            color: white;
+            text-shadow: 0 0 6px #ffb3d9;
+            display: inline-block;
+            animation: float 2s infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 2rem;
+            opacity: 0.8;
+        }
+        hr {
+            margin: 1rem 0;
+            border-color: #cce7f5;
+        }
+        .warning {
+            color: #b93b3b;
+            background: #ffe0e0aa;
+            border-radius: 2rem;
+            padding: 8px;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .message-area p {
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-card" id="mainCard">
+    <!-- Halaman verifikasi nama -->
+    <div id="authSection">
+        <h1 style="text-align:center;">🎂✨</h1>
+        <h2 style="text-align:center;">siapa yang berulang tahun?</h2>
+        <div class="input-group">
+            <input type="text" id="namaInput" placeholder="Masukkan nama (Josephine / ocep / cecep / asep / joe)" autocomplete="off">
+        </div>
+        <button id="verifyBtn">👉 buka kejutan ✨</button>
+        <div id="errorMsg" class="warning" style="display: none;">Maaf, kode ini hanya untuk Josephine, ocep, cecep, asep, atau Joe. Kamu bukan penerima ya :)</div>
+    </div>
+
+    <!-- Isi utama (sembunyi dulu) -->
+    <div id="mainContent" style="display: none;">
+        <h2 style="text-align:center;">🍪 Ohh ternyata my dubai chewy cookie ku~</h2>
+        <h3 style="text-align:center; margin-top: 0.5rem;" id="greetingName"></h3>
+        <p style="text-align:center; margin: 0.5rem 0 1rem;">wih sekarang kamu ulang tahun yaa 🎂🥳</p>
+        <div class="opt-buttons">
+            <button id="btnUcapan" class="opt-btn">🎁 1 · Ucapan selamat ulang tahun</button>
+            <button id="btnSyukur" class="opt-btn">💙 2 · Bersyukur kenal kamu</button>
+            <button id="btnHadiah" class="opt-btn">🎀 3 · Hadiah untukmu</button>
+        </div>
+        <div id="dynamicMessage" class="message-area">
+            <p>✨ pilih salah satu tombol di atas ✨</p>
+        </div>
+        <hr>
+        <div style="text-align:center; font-size:1.2rem;">
+            <span class="love-white">🤍🤍🤍</span> <i class="fas fa-gift" style="color:#fff0c0;"></i> <span class="love-white">🤍🤍🤍</span>
+        </div>
+        <footer>for my dearest friend — made with love 🫧</footer>
+    </div>
+</div>
+
+<script>
+    // Daftar nama yang diizinkan
+    const allowedNames = ["josephine", "ocep", "cecep", "asep", "joe"];
+    
+    function getDisplayName(input) {
+        let low = input.toLowerCase();
+        if (low === "josephine") return "Josephine";
+        if (low === "ocep") return "Ocep";
+        if (low === "cecep") return "Cecep";
+        if (low === "asep") return "Asep";
+        if (low === "joe") return "Joe";
+        return input;
+    }
+
+    const authDiv = document.getElementById('authSection');
+    const mainDiv = document.getElementById('mainContent');
+    const verifyBtn = document.getElementById('verifyBtn');
+    const errorDiv = document.getElementById('errorMsg');
+    const namaInput = document.getElementById('namaInput');
+    const greetingSpan = document.getElementById('greetingName');
+    
+    function shootConfetti() {
+        canvasConfetti({ particleCount: 120, spread: 70, origin: { y: 0.6 }, colors: ['#ffffff', '#8dd0ff', '#ffbb99'] });
+    }
+    
+    verifyBtn.addEventListener('click', () => {
+        let inputName = namaInput.value.trim();
+        if (inputName === "") {
+            errorDiv.style.display = "block";
+            errorDiv.innerText = "Masukkan nama dulu ya!";
+            return;
+        }
+        let lowerName = inputName.toLowerCase();
+        if (allowedNames.includes(lowerName)) {
+            errorDiv.style.display = "none";
+            authDiv.style.display = "none";
+            mainDiv.style.display = "block";
+            let display = getDisplayName(inputName);
+            greetingSpan.innerHTML = `Haloo ${display} ✨`;
+            shootConfetti();
+            setTimeout(() => canvasConfetti({ particleCount: 80, spread: 100, origin: { y: 0.5 } }), 200);
+        } else {
+            errorDiv.style.display = "block";
+            errorDiv.innerHTML = "Maaf, kode ini hanya untuk Josephine, ocep, cecep, asep, atau Joe. Kamu bukan penerima ya :)";
+        }
+    });
+
+    // Tombol opsi
+    const btnUcapan = document.getElementById('btnUcapan');
+    const btnSyukur = document.getElementById('btnSyukur');
+    const btnHadiah = document.getElementById('btnHadiah');
+    const messageDiv = document.getElementById('dynamicMessage');
+
+    // Opsi 1: Ucapan ultah (singkat)
+    btnUcapan.addEventListener('click', () => {
+        shootConfetti();
+        messageDiv.innerHTML = `
+            <i class="fas fa-birthday-cake" style="font-size:2rem; margin-right:8px;"></i>
+            <strong>🎉 Selamat ulang tahun Josephine! 🎉</strong><br><br>
+            Semoga di usia baru ini kamu semakin bahagia, sehat selalu, dan segala impianmu cepat tercapai. Terima kasih sudah menjadi teman yang luar biasa. Hari ini adalah harimu, nikmati setiap detiknya bub! 🥳🎂
+            <div style="margin-top:12px;">❤️❤️❤️</div>
+        `;
+    });
+
+    // Opsi 2: Bersyukur kenal kamu (teks panjang persis permintaan)
+    btnSyukur.addEventListener('click', () => {
+        shootConfetti();
+        messageDiv.innerHTML = `
+            <i class="fas fa-hands-helping" style="font-size:2rem;"></i>
+            <p><strong>Josephine, jujur aja aku dikelas 10 ini benar-benar bersyukur bisa kenal sama kamu, bisa jadi teman sebangku kamu, dan bisa jadi teman dekat kamu. Kamu orang nya baik banget bub, kamu selalu ngajarin aku kalo sekiranya aku ga ngerti dalam suatu pelajaran, terutama bahasa inggris, I love you the most ocep. Aku tiba-tiba kepikiran, jangan-jangan kamu itu orang yang selama ini aku minta ke tuhan buat jadi temen deket aku...but i don't know, benar atau ga nya. Aku harap nanti dikelas 11 kita ga kepisah yaa Josephine🥺 makasih banyak udah selalu mau jadi tempat aku cerita, tempat aku meredakan emosi aku, makasih banyak banyakk. Jauh dilubuk hatiku ini, aku bener-bener bersyukur bisa ketemu orang sebaik kamu. Baru kali ini aku ketemu sama orang yang kayak kamu hehe...i love you so much ocepp🩶</strong></p>
+            <div style="text-align:center; margin-top:10px;">⭐🤍⭐</div>
+        `;
+    });
+
+    // Opsi 3: Hadiah untukmu
+    btnHadiah.addEventListener('click', () => {
+        shootConfetti();
+        messageDiv.innerHTML = `
+            <div class="gift-box">
+                <div class="big-emoji">🎁🎀🎉</div>
+                <h3>aku udah siapin hadiah buat kamu ocep ✨</h3>
+                <p style="font-size:1.1rem; margin: 0.8rem 0;">nanti ku kasih ke kamu yaa, i hope you'll like it 💝</p>
+                <div style="font-size:2rem;"><i class="fas fa-gift"></i> <i class="fas fa-heart" style="color:#ff99bb;"></i> <i class="fas fa-gift"></i></div>
+                <div class="big-emoji">🎂🤍🎂</div>
+                <p style="margin-top:0.6rem;">🎁🎈🎁🎈🎁🎈</p>
+            </div>
+        `;
+    });
+</script>
+</body>
+</html>
